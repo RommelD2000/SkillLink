@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: SkillLink
+
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9091/realms/realm_SkillLink
+          jwk-set-uri: http://localhost:9091/realms/realm_SkillLink/protocol/openid-connect/certs
+
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
+
+jwt:
+  auth:
+    converter:
+      resource-id: clientSkillLink
+      principle-attribute: preferred_username
